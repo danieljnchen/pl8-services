@@ -1,7 +1,7 @@
 # pl8-event-handler
 
 Consumes PL8's core lifecycle events from the `<environment>-pl8-event-handler`
-SQS queue and applies them with [`pl8-base`](https://github.com/dchenstealth/pl8-base):
+SQS queue and applies them with [`pl8-base`](https://github.com/danieljnchen/pl8-base):
 
 | Event | `BasePL8` method |
 | --- | --- |
