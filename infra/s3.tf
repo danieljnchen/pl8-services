@@ -7,11 +7,15 @@ locals {
 # out presigned URLs and the object bytes go straight between the caller and
 # S3.
 #
-# MUST be in the same region as the Lambdas that sign for it. A presigned
-# request to the wrong regional endpoint is answered with a 307 redirect, and
-# following it re-signs nothing: the signature covers the host it was made
-# for, so the redirected request fails authentication. Both come from
-# var.aws_region here, so they cannot diverge.
+# MUST be in the same region as the Lambdas that sign for it: pl8-interface
+# signs presigned URLs with its own region (AWS_REGION) in the credential
+# scope, and S3 rejects a signature scoped to any other region. Both come
+# from var.aws_region here, so they cannot diverge. Sharing a region is not
+# enough on its own, though: the URLs must also name the regional endpoint
+# (<bucket>.s3.<region>.amazonaws.com). Signed against the global
+# <bucket>.s3.amazonaws.com host, which does not serve this account-regional
+# bucket, uploads get a 307 that a presigned POST cannot follow and downloads
+# get a 400. pl8-interface's S3_CONFIG (handler.py) pins the regional host.
 #
 # force_destroy is deliberately left unset (false): the bucket holds caller
 # data, and terraform destroy must not empty it, matching the table's
