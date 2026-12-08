@@ -32,3 +32,19 @@ def test_unexpected_error_propagates(handler, monkeypatch):
 
     with pytest.raises(RuntimeError, match="boom"):
         handler.lambda_handler({"operation": "get_spaces"}, CONTEXT)
+
+
+def test_presigned_urls_use_regional_endpoint(handler, monkeypatch):
+    """Signed against the global endpoint, PL8's bucket answers a presigned
+    POST with a 307 and a presigned GET with a 400; see handler.S3_CONFIG."""
+    client = handler.manager._pl8.s3_client
+    region = client.meta.region_name
+    bucket = handler.manager._pl8.bucket_name
+    regional = f"https://{bucket}.s3.{region}.amazonaws.com/"
+
+    post = client.generate_presigned_post(bucket, "k")
+    assert post["url"] == regional
+
+    url = client.generate_presigned_url(
+        "get_object", Params={"Bucket": bucket, "Key": "k"})
+    assert url.startswith(regional + "k?")
