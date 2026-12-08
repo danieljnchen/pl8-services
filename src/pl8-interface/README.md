@@ -2,7 +2,7 @@
 
 PL8's interface Lambda. Callers invoke it directly (Lambda `Invoke` API, IAM
 auth). Each request is validated against a JSON Schema, then dispatched onto a
-[`pl8-base`](https://github.com/dchenstealth/pl8-base) `BasePL8` method.
+[`pl8-base`](https://github.com/danieljnchen/pl8-base) `BasePL8` method.
 
 ## Contract
 
@@ -38,7 +38,7 @@ Failure:
 | `InvalidRequest` | Event isn't `{"operation": str, "params": object}` |
 | `UnknownOperation` | `operation` isn't listed in `operations.yaml` |
 | `InvalidParams` | `params` fails that operation's schema |
-| `DDB*` | A [`pl8_base.errors`](https://github.com/dchenstealth/pl8-base/blob/main/src/pl8_base/errors.py) error, e.g. `DDBMissingError`, `DDBVersionConflictError` |
+| `DDB*` | A [`pl8_base.errors`](https://github.com/danieljnchen/pl8-base/blob/main/src/pl8_base/errors.py) error, e.g. `DDBMissingError`, `DDBVersionConflictError` |
 
 `DDBInternalError` and its subclass `DDBCorruptedError` are server-side
 faults. They do **not** fail the invocation: they come back as a normal

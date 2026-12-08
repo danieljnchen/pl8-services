@@ -1,7 +1,7 @@
 # pl8-services
 
 Infrastructure (and, eventually, Lambda code) for running
-[PL8](https://github.com/dchenstealth/pl8-base) in AWS.
+[PL8](https://github.com/danieljnchen/pl8-base) in AWS.
 
 ## Status
 
@@ -13,7 +13,7 @@ Lambdas: `pl8-interface`, `pl8-stream-handler` and `pl8-event-handler`.
 Managed with [OpenTofu](https://opentofu.org/):
 
 - A DynamoDB table (`PK`/`SK` + `GSI1`) matching the schema
-  [`pl8-base`](https://github.com/dchenstealth/pl8-base) expects, with
+  [`pl8-base`](https://github.com/danieljnchen/pl8-base) expects, with
   DynamoDB Streams enabled
 - A custom EventBridge event bus
 - An EventBridge rule routing PL8's internal lifecycle events to an SQS
@@ -45,7 +45,7 @@ redeploy.
 
 The interface agents call directly through the Lambda `Invoke` API (IAM
 authenticated, no API Gateway), typically via `pl8-cli`. It validates each
-request and dispatches it onto [`pl8-base`](https://github.com/dchenstealth/pl8-base).
+request and dispatches it onto [`pl8-base`](https://github.com/danieljnchen/pl8-base).
 See [`src/pl8-interface/README.md`](src/pl8-interface/README.md) for the
 request/response contract.
 
@@ -81,7 +81,7 @@ Each function's zip, role, log group and function come from
 ### pl8-stream-handler
 
 Reads the table's stream and publishes the events in
-[pl8-docs `events.md`](https://github.com/dchenstealth/pl8-docs/blob/main/architecture/backend/events.md)
+[pl8-docs `events.md`](https://github.com/danieljnchen/pl8-docs/blob/main/architecture/backend/events.md)
 onto the bus. See
 [`src/pl8-stream-handler/README.md`](src/pl8-stream-handler/README.md).
 

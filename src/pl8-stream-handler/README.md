@@ -1,7 +1,7 @@
 # pl8-stream-handler
 
 Consumes the PL8 table's DynamoDB stream and publishes PL8's lifecycle events
-(see [pl8-docs `events.md`](https://github.com/dchenstealth/pl8-docs/blob/main/architecture/backend/events.md))
+(see [pl8-docs `events.md`](https://github.com/danieljnchen/pl8-docs/blob/main/architecture/backend/events.md))
 onto the PL8 EventBridge bus.
 
 ## Events
